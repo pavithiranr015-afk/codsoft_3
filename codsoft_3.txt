@@ -1,0 +1,56 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class TicTacToe {
+private:
+    char board[3][3];
+    char currentPlayer;
+    int filledCells;
+
+public:
+    TicTacToe() : filledCells(0) {
+        currentPlayer = 'X';
+        resetBoard();
+    }
+
+    void resetBoard() {
+        for (int i = 0; i < 3; i++)
+            for (int j = 0; j < 3; j++)
+                board[i][j] = ' '; [page:0]
+        filledCells = 0;
+    }
+
+    void displayBoard() {
+        cout << "\n  1 2 3\n";
+        for (int i = 0; i < 3; i++) {
+            cout << i + 1 << " ";
+            for (int j = 0; j < 3; j++) {
+                cout << "| " << board[i][j] << " ";
+            }
+            cout << "|\n  -----------\n";
+        }
+        cout << endl;
+    }
+
+    bool isValidMove(int row, int col) {
+        return (row >= 0 && row < 3 && col >= 0 && col < 3 && board[row][col] == ' ');
+    }
+
+    void makeMove(int row, int col) {
+        if (isValidMove(row, col)) {
+            board[row][col] = currentPlayer;
+            filledCells++;
+            return;
+        }
+    }
+
+    bool checkWin(char symbol) {
+        // Check rows
+        for (int i = 0; i < 3; i++)
+            if (board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol)
+                return true;
+
+        // Check columns
+        for (int i = 0; i < 3; i++)
+            if (board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol)
